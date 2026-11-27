@@ -350,6 +350,10 @@
   .why-quote figcaption{margin-top:16px;padding-left:38px;color:var(--muted);line-height:1.6;max-width:56ch;}
   .why-draft{display:inline-block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);border:1px dashed var(--muted2);border-radius:100px;padding:3px 10px;margin-bottom:12px;}
   .why-block.draft .why-text p{font-style:italic;}
+  .why-list{margin:0 0 18px;padding-left:1.2em;color:var(--muted);line-height:1.7;max-width:62ch;}
+  .why-list li{margin:0 0 6px;}
+  .why-list b,.why-text p b{color:var(--ink);font-weight:700;}
+  .why-block.draft .why-list{font-style:italic;}
   .why-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
   @media (max-width:640px){
     .why-block{grid-template-columns:1fr;gap:8px;padding:28px 0;}
@@ -725,30 +729,28 @@
 <div id="view-why-dev" hidden>
 <!--
   WHY PAGE: still to answer (sections marked "Draft" were written by Claude as stand-ins):
-  4. What do immersive products get wrong that only a tester notices? (comfort, tracking, real rooms/light)
-  5. How would a producer or studio describe working with you?
-  6. Outside work: running (Strava), writing (Substack), anything else?
-  7. What do you want from this page: contract work, a full-time role, or a fuller picture of you?
-  8. Tone: dry and funny, straight professional, or in between?
+  Decided: tone = in between; purpose = a fuller picture of me.
+  Still to fill: Outside block brackets (route/goal, Substack topic, one more detail, public Strava/Substack links).
+  Swap the "With me" placeholder for real producer quotes when available.
 -->
   <section class="port-head why">
     <div class="wrap why-wrap">
       <div class="eyebrow">Why?</div>
-      <h1>If the game wants you to go right, I go left.</h1>
+      <h1>If the UX flow guides right, I go left.</h1>
       <p class="why-lede">Been breaking things on purpose since 1995. These days I do it for one of the most prestigious art studios in the world. Together we build ambitious XR, AR &amp; VR projects.</p>
 
       <div class="why-block">
         <div class="why-year">1995</div>
         <div class="why-text">
           <h2>The first build</h2>
-          <p>Built my first PC with my older cousin Richard. Saved for twelve months to buy the modem.</p>
+          <p>Built my first PC.</p>
           <dl class="why-spec">
             <div><dt>CPU</dt><dd>Pentium 75</dd></div>
             <div><dt>RAM</dt><dd>8&nbsp;MB</dd></div>
             <div><dt>Disk</dt><dd>512&nbsp;MB</dd></div>
             <div><dt>Modem</dt><dd>Motorola 28.8k</dd></div>
           </dl>
-          <p>Was testing before knowing the word for it. A game was a set of rules to find the edges of. If the level was built for you to run right, ran left. Still do. Constantly trying to break whatever is in front of me.</p>
+          <p>Was testing before I understood what the word meant. A game was a set of rules to find the edges of - if the level was built for you to run right, ran left. Still do. Constantly trying to break whatever is in front of me.</p>
         </div>
       </div>
 
@@ -756,12 +758,12 @@
         <div class="why-year">Then</div>
         <div class="why-text">
           <h2>Good people asked</h2>
-          <p>Didn&rsquo;t plan a career in immersive tech. Have brilliant friends - truly spectacular people. Their projects often depended on that brilliance; there was an assumption every mistake would be caught before launch. Deadlines are stress. So they asked me. For help; ideas; a second pair of eyes that would try everything (the wrong way). Over time that became the job. Good people wanted my opinion. Grateful for that.</p>
+          <p>Didn&rsquo;t plan a career in Immersive Technology. Instead, relationships with brilliant people triggered this journey. Their projects depended on last minute brilliance; an assumption every error would be caught (and fixed) before launch. But deadlines are stressful; eyes become sore; small details are overlooked; so I stepped in to assist - new eyes that would try everything the wrong way. Over time that became this - good people asked my opinion.</p>
         </div>
       </div>
 
       <figure class="why-quote">
-        <blockquote>Best/Biggest Bug? Uncovered something called &ldquo;Infinity Accounts&rdquo;. Would have cost us hundreds of millions. No, I didn&rsquo;t get a taste on the back-end.</blockquote>
+        <blockquote>Best/Biggest Bug? Uncovered something called &ldquo;Infinity Accounts&rdquo;. Would have cost the business hundreds of millions. No, I didn&rsquo;t get a taste on the back-end.</blockquote>
         <figcaption>This sent me down the cyber security road - brute force testing; finding where systems give way.</figcaption>
       </figure>
 
@@ -769,8 +771,18 @@
         <div class="why-year">Now</div>
         <div class="why-text">
           <span class="why-draft">Draft &middot; Claude wrote this, please rewrite</span>
-          <h2>Why immersive needs a different tester</h2>
-          <p>A phone app lives on a flat screen. XR lives in someone&rsquo;s living room, under their lighting, on their body. Tracking drifts, comfort breaks, a rule that works in the studio fails in a real room. Testing the way people actually use it: wrong, fast, sideways, and for longer than anyone planned.</p>
+<h2>Why immersive needs a different tester</h2>
+          <p>I test the way people actually use technology; badly; fast; sideways; and for longer than anyone planned.</p>
+          <p>As QA lead for your project, I provide:</p>
+          <ul class="why-list">
+            <li><b>A test strategy built around your risks</b>, so effort goes where problems are most likely to hide.</li>
+            <li><b>Bug reports your developers can act on.</b> Each has clear reproduction steps, evidence, and device details.</li>
+            <li><b>Comfort and usability findings</b>, covering what tires, confuses, or puts people off.</li>
+            <li><b>Performance and stability results</b> on your target devices, including long sessions.</li>
+            <li><b>Clear priorities</b>, so you know what blocks release and what can wait.</li>
+            <li><b>Recorded play tests turned into usable notes</b>, not just opinions.</li>
+            <li><b>Plain-language reporting</b> on build health and open risks, for producers and developers alike.</li>
+          </ul>
         </div>
       </div>
 
@@ -778,8 +790,52 @@
         <div class="why-year">With me</div>
         <div class="why-text">
           <span class="why-draft">Draft &middot; Claude wrote this, please rewrite</span>
-          <h2>What working with me is like</h2>
-          <p>Sitting with the people making the work, not at the end of a pipeline. Clear reports, honest priorities, and a calm head in the last weeks before launch.</p>
+<h2>Technical QA: the same tools as the developers</h2>
+          <p><b>Platforms &amp; tools.</b> I&rsquo;ve tested and shipped XR on every major headset and AR platform: Meta Quest headsets (Quest 2, Quest Pro, Quest 3 &amp; 3S), Apple Vision Pro, iPhone &amp; iPad, and Snap Spectacles. Also pre-release prototype hardware not yet available to the public. I work directly in Unity, Xcode, Lens Studio and Meta Quest Developer Hub. This is to help me reproduce an issue in the project itself rather than describe it from the outside and to better support developers.</p>
+          <p><b>From repo to device.</b> My day-to-day work includes:</p>
+          <ul class="why-list">
+            <li>cloning the project from version control (Git and GitHub); branching to test a change on its own;</li>
+            <li>updating the project in the engine, from scene and asset changes to build settings and package versions;</li>
+            <li>building to the headset myself: Quest builds through Unity and MQDH, with adb for installs and logcat; Vision Pro and iOS builds through Xcode, managing signing and provisioning; and lenses pushed from Lens Studio straight to Spectacles.</li>
+          </ul>
+          <p>Because I can create my own builds, I can pinpoint a regression to the commit it was introduced; check a fix; and continue to test when the build pipeline is busy or broken.</p>
+          <p><b>Profiling on the hardware.</b> Performance problems in XR only show up on device, so that&rsquo;s where I measure:</p>
+          <ul class="why-list">
+            <li>on Quest: live metrics through the OVR Metrics Tool overlay and MQDH Performance Analyzer, plus system-wide Perfetto traces;</li>
+            <li>on Spectacles: Lens Studio&rsquo;s profiling and system monitoring;</li>
+            <li>on Apple devices: Xcode&rsquo;s profiling tools.</li>
+          </ul>
+          <p>I read those traces to find the cause behind a dropped frame, whether that&rsquo;s CPU or GPU load, thermal throttling, memory pressure or a heavy asset load. That turns &ldquo;it feels juddery&rdquo; into a ticket a developer can act on. I&rsquo;ve also built tooling of my own: an emulator that runs Spectacles lenses on Meta Quest, so a team can check and debug lenses without waiting for scarce prototype hardware.</p>
+          <p><b>Between QA and development.</b> Every issue I raise goes into Jira with the build number, device, firmware, steps, expected and actual result, and the trace, log or capture that proves it. I keep Jira filters and dashboards that tell producers what is blocking release and what can wait. Engineers trust those tickets because they arrive already diagnosed, and on smaller issues I&rsquo;ll often make the fix myself and pass it back for review. I&rsquo;m not a tester at the end of the line: I find the problem, trace it to its cause, and help close it.</p>
+        </div>
+      </div>
+
+      <div class="why-block draft">
+        <div class="why-year">Reality check</div>
+        <div class="why-text">
+          <span class="why-draft">Draft &middot; Claude wrote this, please rewrite</span>
+<h2>What immersive products get wrong</h2>
+          <p>Most immersive work is built at a desk and approved in a studio, which is the one place it was always going to look good. It goes wrong where people actually use it. A tracked object that sits perfectly under office lights drifts in low winter sun, in a dim living room, or on a glossy kitchen worktop. Placement that works on a clean floor gives up on patterned carpet. Body tracking that&rsquo;s perfect for the developer fails for someone taller, shorter or faster.</p>
+          <p>Comfort is the same: a five-minute demo feels fine, but at twenty minutes a small hitch or a menu at the wrong depth turns into nausea. The team doesn&rsquo;t notice because they built up a tolerance months ago. I&rsquo;m paid to notice. So I test on walking routes, in stadiums and exhibition halls, and in ordinary homes, then bring back the trace that shows exactly where it went wrong.</p>
+        </div>
+      </div>
+
+      <div class="why-block draft">
+        <div class="why-year">Producers</div>
+        <div class="why-text">
+          <span class="why-draft">Draft &middot; swap for real producer quotes</span>
+<h2>How producers describe working with me</h2>
+          <p>Producers tend to say two things about working with me: they always knew where the project stood, and launch held no surprises. I join at the first prototype rather than the final build, write tickets an engineer can act on without a follow-up question, and say plainly what blocks release and what can wait.</p>
+          <p>In the last fortnight, when everyone&rsquo;s tired and the bug list is long, I&rsquo;m the one keeping it short and the room calm. Mostly calm.</p>
+        </div>
+      </div>
+
+      <div class="why-block draft">
+        <div class="why-year">Outside</div>
+        <div class="why-text">
+          <span class="why-draft">Draft &middot; fill in the brackets</span>
+<h2>Away from headsets</h2>
+          <p>Away from headsets I run, mostly around [area/route], and log far too much of it on Strava. [Current goal, e.g. &ldquo;training for X&rdquo;.] I also write on Substack about [topic], which is usually what happens when a testing habit meets something outside work. [One more thing: family, a hobby, something you build, somewhere you go.]</p>
         </div>
       </div>
 
