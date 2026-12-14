@@ -386,7 +386,7 @@
       <div class="brand">oshea.london</div>
       <div class="navlinks">
         <button data-route="home" class="active">Home</button>
-        <button data-route="coming-soon">Portfolio</button>
+        <button data-route="portfolio">Portfolio</button>
         <button data-route="why">Why?</button>
         <button id="nav-contact">Get in touch</button>
       </div>
@@ -406,7 +406,7 @@
       <h1>Tomorrow's Tech?<br>Smashed Today!</h1>
       <p class="lead" hidden>QA XR specialist experienced in augmented; mixed, &amp; virtual reality. Chaotic tests performed on every device &amp; every platform. Prototypes; unreleased hardware; controllers, and prototype software for some of the biggest names in consumer tech. Whilst denying anything and everything.</p>
       <div class="hero-cta">
-        <button class="btn btn-primary" data-route="coming-soon">View portfolio →</button>
+        <button class="btn btn-primary" data-route="portfolio">View portfolio →</button>
         <a class="btn btn-ghost" href="#contact-section">Get in touch</a>
         <button class="btn btn-ghost" data-route="why">Me, why?</button>
       </div>
@@ -466,7 +466,7 @@
       <h1>Tomorrow's Tech?<br>Smashed Today!</h1>
       <p class="lead">QA XR specialist experienced in augmented; mixed, &amp; virtual reality. Chaotic tests performed on every device &amp; every platform. Prototypes; unreleased hardware; controllers, and prototype software for some of the biggest names in consumer tech. Whilst denying anything and everything.</p>
       <div class="hero-cta">
-        <button class="btn btn-primary" data-route="coming-soon">View portfolio →</button>
+        <button class="btn btn-primary" data-route="portfolio">View portfolio →</button>
         <a class="btn btn-ghost" href="#contact-section-full">Get in touch</a>
       </div>
 
@@ -666,7 +666,7 @@
   </section>
 </div>
 
-<!-- ================= PORTFOLIO (private, not linked from public nav; reach via #portfolio-dev) ================= -->
+<!-- ================= PORTFOLIO (public; #portfolio, old #portfolio-dev still works) ================= -->
 <div id="view-portfolio-dev" hidden>
 
   <section class="port-head">
@@ -840,7 +840,7 @@
         <div class="why-text">
           <h2>Got something that needs breaking?</h2>
           <p>Building something ambitious that needs to hold up in the real world? Would love to hear about it.</p>
-          <div class="why-cta"><button class="btn btn-primary" id="why-contact" type="button">Get in touch</button><button class="btn btn-ghost" data-route="portfolio-dev" type="button">See the work</button></div>
+          <div class="why-cta"><button class="btn btn-primary" id="why-contact" type="button">Get in touch</button><button class="btn btn-ghost" data-route="portfolio" type="button">See the work</button></div>
         </div>
       </div>
     </div>
@@ -866,7 +866,7 @@
     home: document.getElementById('view-home'),
     'home-full': document.getElementById('view-home-full'),
     'coming-soon': document.getElementById('view-coming-soon'),
-    'portfolio-dev': document.getElementById('view-portfolio-dev'),
+    'portfolio': document.getElementById('view-portfolio-dev'),
     'why-dev': document.getElementById('view-why-dev'),
     'why': document.getElementById('view-why')
   };
@@ -874,7 +874,7 @@
   function setRoute(r){
     if(!views[r]) r = 'home';
     Object.keys(views).forEach(function(k){ views[k].hidden = (k !== r); });
-    navBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.route === r || (b.dataset.route === 'coming-soon' && r === 'portfolio-dev') || (b.dataset.route === 'why' && r === 'why-dev')); });
+    navBtns.forEach(function(b){ b.classList.toggle('active', b.dataset.route === r || (b.dataset.route === 'why' && r === 'why-dev')); });
     window.scrollTo(0,0);
     try{ location.hash = r; }catch(e){}
   }
@@ -901,17 +901,16 @@
   var whyContact = document.getElementById('why-contact');
   if(whyContact) whyContact.addEventListener('click', goToContact);
 
-  // Public links always route to the Coming Soon placeholder; the real portfolio
-  // is reachable only by opening the page with #portfolio-dev directly (private URL).
-  if(location.hash === '#portfolio-dev'){
-    setRoute('portfolio-dev');
+  // The portfolio is public at #portfolio; the old private #portfolio-dev link still works.
+  if(location.hash === '#portfolio' || location.hash === '#portfolio-dev'){
+    setRoute('portfolio');
   } else if(location.hash === '#why-dev'){
     setRoute('why-dev');
   } else if(location.hash === '#why'){
     setRoute('why');
   } else if(location.hash === '#home-full'){
     setRoute('home-full');
-  } else if(location.hash === '#portfolio' || location.hash === '#coming-soon'){
+  } else if(location.hash === '#coming-soon'){
     setRoute('coming-soon');
   }
 
