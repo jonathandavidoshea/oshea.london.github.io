@@ -1212,7 +1212,7 @@
   [['EMULATOR',EMULATOR_PROJECT],['DOOMSDAY',DOOMSDAY_PROJECT],['GAMENIGHT',GAMENIGHT_PROJECT],['GOHENRY',GOHENRY_PROJECT],['GAMEDAY',GAMEDAY_PROJECT],['KFP',KFP_PROJECT],['HEADSPACE',HEADSPACE_PROJECT],['JUNGLE',JUNGLE_PROJECT],['JRREALITY',JRREALITY_PROJECT],['STORYTRAILS',STORYTRAILS_PROJECT],['ETERNALS',ETERNALS_PROJECT],['SHEBA',SHEBA_PROJECT],['STATSZONE',STATSZONE_PROJECT],['INFOSYS',INFOSYS_PROJECT],['FEATURED',FEATURED_PROJECT]].forEach(function(e){
     var t = TAGS[e[0]] || [e[1].cat]; e[1].tags = t; e[1].cat = t[0];
   });
-  // Project references: "Project NN YYYY", numbered within each year from the earliest project (01) onwards.
+  // Project references: "Project NN YYYY", NN counting all projects from the oldest (01).
   var MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
   function dateKey(d){
     d = String(d || '');
@@ -1223,14 +1223,14 @@
   }
   var byYear = {};
   projects.forEach(function(p){ var k = dateKey(p.date); p.year = k.year; p.sortKey = k.sort; (byYear[k.year] = byYear[k.year] || []).push(p); });
-  Object.keys(byYear).forEach(function(y){
-    byYear[y].sort(function(a, b){ return a.sortKey - b.sortKey; }).forEach(function(p, i){
-      p.refNum = String(i + 1).padStart(2, '0');
-      p.ref = 'Project ' + p.refNum + ' ' + y;
-    });
-  });
+  // Numbered across all projects, oldest first, so the most recent has the highest number.
+
   // Newest first, by date; projects with the same date keep their list order.
   projects.sort(function(a, b){ return b.sortKey - a.sortKey; });
+  projects.forEach(function(p, i){
+    p.refNum = String(projects.length - i).padStart(2, '0');
+    p.ref = 'Project ' + p.refNum + ' ' + p.year;
+  });
 
   var STORE_KEY = 'field-notes-project-notes-v1';
   function loadStore(){
