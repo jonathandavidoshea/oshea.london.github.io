@@ -132,6 +132,8 @@ body.drawn .rules,body.drawn .rulesHead{display:none}
 
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
+#askMsg .linkBtn{all:unset;display:inline;font:inherit;font-weight:800;color:#a50f1c;text-decoration:underline;cursor:pointer}
+#askMsg a{color:#a50f1c;font-weight:800}
 </style></head><body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="testbar" id="testbar" hidden>Test mode: the countdown is 10 seconds and this draw is the real one. Remove #test from the link to go back.</div>
@@ -241,7 +243,7 @@ body.drawn .rules,body.drawn .rulesHead{display:none}
  </svg>
  <div class="lights" id="lights" aria-hidden="true"></div>
 </header>
-<div class="title"><p class="kicker">O'Shea Family</p><h1>Kris Kringle</h1><ul class="tag"><li>20 O'Sheas</li><li>20 presents</li><li class="hot">€20 each</li><li>Zero excuses</li></ul></div>
+<div class="title"><p class="kicker">O'Shea Family</p><h1>Kris Kringle</h1><ul class="tag"><li>22 O'Sheas</li><li>22 presents</li><li class="hot">€20 each</li><li>Zero excuses</li></ul></div>
 <main>
 <section id="before">
  <p class="lead">The elves are shaking the hat. Names fall out in…</p>
@@ -293,7 +295,7 @@ const TEST=location.hash==='#test';
 const DRAW_AT=TEST?Date.now()+10000:Date.parse('2026-12-15T12:00:00Z');
 const SEED=20261215;
 const ORGANISER_EMAIL='osheaj@gmail.com';
-const NAMES=['Ann','Brendan','Ciara','Matt','Kate','Caroline O','Claire','Judy','Richard','Nicola','Tim','Caroline L','Noreen','Daniel','Kevin','Mina','Jonathan','Conor','Joan','Joe'];
+const NAMES=['Ann','Brendan','Ciara','Matt','Kate','Caroline O','Claire','Judy','Richard','Nicola','Tim','Caroline L','Noreen','Daniel','Kevin','Mina','Jonathan','Conor','Joan','Joe','Liam','Ito'];
 const LATE=[]; // people added after the draw, in order
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -393,8 +395,13 @@ $('askBox').onsubmit=e=>{
   const n=$('newName').value.trim(),em=$('newEmail').value.trim();
   const sub="Add me to the O'Shea Family Kris Kringle",body=`Hi! Please add me to the Kris Kringle.\n\nName: ${n}\nEmail: ${em}\n\nThe elves left me off. Unforgivable.`;
   const href=`mailto:${ORGANISER_EMAIL}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
-  const a=Object.assign(document.createElement('a'),{href,target:'_blank',rel:'noopener'});a.click();
-  $('askMsg').innerHTML=`Your email app should open with the message ready. Press send there. Nothing opened? Email <b>${esc(ORGANISER_EMAIL)}</b> with your name and email.`;
+  $('askMsg').innerHTML=`Your email app should open with the message ready. Press send there.<br>Nothing opened? <a id="mailLink" href="${esc(href)}">Tap here to open your email</a>, or <button type="button" id="copyAsk" class="linkBtn">copy your details</button> and send them to <b>${esc(ORGANISER_EMAIL)}</b>.`;
+  $('copyAsk').onclick=async()=>{
+    const t=`To: ${ORGANISER_EMAIL}\nSubject: ${sub}\n\n${body}`;
+    try{await navigator.clipboard.writeText(t)}catch(_){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}
+    $('copyAsk').textContent='copied!';
+  };
+  try{window.top.location.href=href}catch(_){location.href=href}
 };
 }
 </script>
